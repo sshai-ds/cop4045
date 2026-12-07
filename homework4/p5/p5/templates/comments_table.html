@@ -1,0 +1,28 @@
+{% if comments %}
+    <table>
+        <thead>
+            <tr>
+                <th scope="col">Author and date/time</th>
+                <th scope="col">Comment and hashtags</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for comment in comments %}
+                <tr>
+                    <td>
+                        <strong>{{ comment.author }}</strong><br>
+                        <time>{{ comment.date_time }}</time>
+                    </td>
+                    <td>
+                        <p>{{ comment.text }}</p>
+                        {% if comment.hashtags %}
+                            <p class="hashtags">{{ comment.hashtags }}</p>
+                        {% endif %}
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <p>No comments found.</p>
+{% endif %}

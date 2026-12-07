@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}Comments{% endblock %}
+
+{% block content %}
+    <h1>Comments</h1>
+    {% if user_name %}
+        <p class="greeting">Hello {{ user_name }}!</p>
+    {% endif %}
+
+    <section class="panel">
+        <h2>Leave a comment</h2>
+        <form method="post" action="{{ url_for('index') }}">
+            <label for="user_name">User Name</label>
+            <input id="user_name" name="user_name" value="{{ user_name }}" required>
+
+            <label for="hashtags">Hashtags</label>
+            <input id="hashtags" name="hashtags" placeholder="#topic">
+
+            <label for="comment">Comment</label>
+            <textarea id="comment" name="comment" rows="4" required></textarea>
+
+            <button type="submit">Post comment</button>
+        </form>
+    </section>
+
+    <section class="panel">
+        <h2>Search comments</h2>
+        {% include "search_form.html" %}
+    </section>
+
+    <h2>All comments</h2>
+    {% include "comments_table.html" %}
+{% endblock %}
